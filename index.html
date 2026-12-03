@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>crossecute: Approve on one chain. Execute on many.</title>
+  <meta name="description" content="Run upgrades and other admin tasks across chains from one wallet, Safe, or DAO. In development, not in production.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="crossecute: Approve on one chain. Execute on many.">
+  <meta property="og:description" content="Cross-chain admin from one wallet, Safe, or DAO. In development, not in production.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/png" href="crossecute-mark.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header wrap">
+    <a class="brand" href="#main">
+      <img src="crossecute-mark.png" alt="" width="48" height="48">
+      <span>crossecute</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#sdk">SDK</a>
+      <a href="#attest">Forge Attest</a>
+      <a href="https://github.com/crossecute">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap">
+      <h1>Approve on one chain.<br>Execute on many.</h1>
+      <p class="lead">Run upgrades and other admin tasks across chains from one wallet, Safe, or DAO, without deploying a multisig on every chain.</p>
+      <p class="status"><strong>In development. Not in production.</strong> <a href="https://github.com/crossecute/protocol/blob/main/docs/todo.md">See the work still open before mainnet</a>.</p>
+      <p class="actions">
+        <a class="button primary" href="https://github.com/crossecute">View on GitHub</a>
+        <a class="button" href="https://www.npmjs.com/package/@crossecute/sdk">SDK on npm</a>
+      </p>
+    </section>
+
+    <section class="wrap" aria-labelledby="what-title">
+      <h2 id="what-title">What crossecute does</h2>
+      <p class="intro">You approve changes on a home chain you choose. A messaging provider delivers the instructions, and a receiver contract on each destination carries them out.</p>
+      <ul class="cards">
+        <li>
+          <h3>One home for approvals</h3>
+          <p>Your team keeps one approval process and fewer admin accounts to maintain.</p>
+        </li>
+        <li>
+          <h3>Your existing owner</h3>
+          <p>Own it with a wallet, a Safe, or a DAO governor. Safe teams keep their signers and the Safe{Wallet} queue.</p>
+        </li>
+        <li>
+          <h3>Two authorization modes</h3>
+          <p><strong>Unsigned:</strong> destinations authenticate your home-chain contract through the messaging provider.</p>
+          <p><strong>Safe-signed:</strong> destinations also verify your Safe's signatures. This needs a Safe 1.5.0 home with the crossecute guard.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="wrap" id="how" aria-labelledby="how-title">
+      <h2 id="how-title">How it works</h2>
+      <p class="intro">Each destination gets a one-time setup. After that, an operation with a Safe goes like this:</p>
+      <ol class="steps">
+        <li><h3>Prepare</h3><p>The SDK simulates your calls on each destination and prepares one Safe transaction to review.</p></li>
+        <li><h3>Verify</h3><p>Forge Attest reruns the proposal script and checks that its output matches the exact transaction you are asked to sign.</p></li>
+        <li><h3>Approve</h3><p>Your signers approve on the home chain.</p></li>
+        <li><h3>Deliver</h3><p>The messaging provider you choose carries the instructions to each destination.</p></li>
+        <li><h3>Execute</h3><p>Receivers run the calls. Each destination settles on its own.</p></li>
+      </ol>
+    </section>
+
+    <section class="wrap split" id="sdk" aria-labelledby="sdk-title">
+      <div>
+        <h2 id="sdk-title">SDK</h2>
+        <p>Catch failing cross-chain operations before you ask signers to approve them. <code>@crossecute/sdk</code> simulates your calls on each destination with Foundry, packages them into one Safe transaction, and includes a command to check that the transaction matches the plan.</p>
+        <ul class="links">
+          <li><a href="https://www.npmjs.com/package/@crossecute/sdk">@crossecute/sdk on npm</a></li>
+          <li><a href="https://github.com/crossecute/sdk/blob/main/docs/usage.md">SDK guide</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="caption">Try it with a sample that uses mock contracts. No wallet or RPC needed. Node.js 22.12 or later.</p>
+        <pre><code>npm install @crossecute/sdk
+sample=https://raw.githubusercontent.com/crossecute/sdk/main/examples/verify-safe-tx
+curl -fsSLO "$sample/plan.json"
+curl -fsSLO "$sample/safe-tx.json"
+npm exec -- crossecute check plan.json safe-tx.json</code></pre>
+        <p class="caption">The output includes the hash to sign:</p>
+        <pre><code>safeTxHash:   0xfcd7d9a68b91d087117afdaeba293d343e2989dd8a94c98afa340113e2c88a90</code></pre>
+      </div>
+    </section>
+
+    <section class="wrap" id="attest" aria-labelledby="attest-title">
+      <h2 id="attest-title">Forge Attest</h2>
+      <p class="intro">Is the transaction in the Safe queue exactly what the reviewed script produces? Forge Attest is a GitHub Action that reruns a Forge script from a pinned commit, compares hashes, and fails the step if they do not match.</p>
+      <p><a href="https://github.com/crossecute/forge-attest">Forge Attest on GitHub</a></p>
+
+      <h3 class="subhead">Our own case studies</h3>
+      <ul class="cards two">
+        <li>
+          <h4><a href="https://github.com/crossecute/forge-attest-example-aave-v4-steward">Aave v4 Risk Council</a></h4>
+          <p>We rebuilt the executed two-call transaction at Ethereum Safe nonce 447 from a Foundry script, with both child Safe approvals.</p>
+        </li>
+        <li>
+          <h4><a href="https://github.com/crossecute/research/blob/main/case-studies/frax/Frax_Forge_Attest_Case_Study.md">Frax Aurora OFT operations</a></h4>
+          <p>In a demo we built, one 69-second CI run reproduced and hash-verified 5 batches (30 calls).</p>
+        </li>
+      </ul>
+      <p class="fine">These are our studies of public operations. Aave and Frax are not customers and have not endorsed crossecute.</p>
+    </section>
+
+    <section class="wrap split" aria-labelledby="chains-title">
+      <div>
+        <h2 id="chains-title">Chains</h2>
+        <h3>Configured in the code, not deployed</h3>
+        <ul class="tags">
+          <li>Ethereum</li>
+          <li>Base</li>
+          <li>Arbitrum</li>
+          <li>Optimism</li>
+          <li>Fraxtal</li>
+          <li>zkSync</li>
+        </ul>
+        <h3>Planned</h3>
+        <p>Monad and other compatible EVM chains.</p>
+      </div>
+      <div>
+        <h2>Integrations</h2>
+        <p>The code integrates with Safe, and delivers messages through:</p>
+        <ul class="tags">
+          <li>Chainlink CCIP</li>
+          <li>LayerZero</li>
+          <li>Hyperlane</li>
+          <li>Wormhole</li>
+          <li>OP Stack messaging</li>
+          <li class="tag-button"><a href="https://github.com/crossecute/protocol/blob/main/docs/providers/provider-spec.md">Your own messaging layer</a></li>
+        </ul>
+        <p>To add your own, write a binding that meets the provider specification.</p>
+        <p class="fine">Chain coverage differs by provider. These names show what the code integrates with and imply no partnership or endorsement. <a href="https://github.com/crossecute/protocol/blob/main/docs/operator-guide.md#message-providers">Trust assumptions for each provider</a>.</p>
+      </div>
+    </section>
+
+    <section class="wrap compare" aria-labelledby="compare-title">
+      <h2 id="compare-title">How it compares</h2>
+      <p>See crossecute next to other multisig and governance tools, capability by capability, with sources.</p>
+      <p><a class="button" href="https://github.com/crossecute/.github/blob/main/profile/comparison.md">Read the full comparison</a></p>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <ul class="links row">
+      <li><a href="https://github.com/crossecute">GitHub</a></li>
+      <li><a href="https://www.npmjs.com/package/@crossecute/sdk">npm</a></li>
+      <li><a href="https://github.com/crossecute/forge-attest">Forge Attest</a></li>
+      <li><a href="https://github.com/crossecute/protocol">Protocol</a></li>
+    </ul>
+    <p>Built by <a href="https://github.com/pegahcarter">Carter Carlson</a>.</p>
+    <p class="fine">SAFE{CORE}® and SAFE{WALLET}® are trademarks or registered trademarks of Safe Ecosystem Foundation. Other names belong to their owners.</p>
+  </footer>
+</body>
+</html>

@@ -1,10 +1,10 @@
 // Sends two events: $pageview, and outbound_link_clicked for GitHub and npm links.
-// With the placeholders below, or with Do Not Track on, nothing is loaded or sent.
+// Without a phc_ project key, or with Do Not Track on, nothing is loaded or sent.
 (function () {
   'use strict';
 
-  var POSTHOG_KEY = '__POSTHOG_PROJECT_KEY__'; // project key, starts with phc_
-  var POSTHOG_HOST = '__POSTHOG_HOST__'; // https://us.i.posthog.com or https://eu.i.posthog.com
+  var POSTHOG_KEY = 'phc_CRttPE499DhDmeEKhNoa2RhciTQLhjzT2tcQm93Wxa9C'; // project key, starts with phc_
+  var POSTHOG_HOST = 'https://us.i.posthog.com'; // https://us.i.posthog.com or https://eu.i.posthog.com
 
   var CLICK = 'outbound_link_clicked';
   var ALLOWED_EVENTS = ['$pageview', CLICK];

@@ -8,6 +8,8 @@ One static page with no build step.
 python3 -m http.server 8788 --bind 127.0.0.1
 ```
 
+A local preview sends events to the same PostHog project as the live site.
+
 ## Analytics
 
 Set `POSTHOG_KEY` and `POSTHOG_HOST` at the top of [`analytics.js`](analytics.js).
